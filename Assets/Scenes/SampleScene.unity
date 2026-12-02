@@ -152,9 +152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 10
-  BulletPrefab: {fileID: 0}
+  BulletPrefab: {fileID: 8985906818514745294, guid: c70aa1dcbcc105c4ba7ad994ecb79bfe, type: 3}
   BulletSpeed: 100
-  playerSprite: {fileID: 0}
+  playerSprite: {fileID: 2033760058}
   recoilAmount: 0.2
   recoilSpeed: 10
 --- !u!4 &320254536
@@ -1181,6 +1181,9 @@ MonoBehaviour:
   minX: -2.3
   maxX: 2.3
   destroyY: -6
+  fadeToWhiteAmount: 0.65
+  hitAlpha: 0.85
+  flashDuration: 0.5
 --- !u!1 &1803047821
 GameObject:
   m_ObjectHideFlags: 0
@@ -1352,7 +1355,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2311659948842064771, guid: 6520dda4a70dfbf40a55b7af39ecda4e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
