@@ -5,28 +5,23 @@ public class Enemy2 : Enemy
 {
     private enum State
     {
-        Enter,      // 상단으로 진입
-        AimAndFire, // 잠깐 멈춰서 저격 발사
-        DiveDown,   // 아래로 빠른 돌격
-        RetreatUp   // 유턴해서 위로 복귀(이탈)
+        Enter,      // 위에서 직선으로 내려옴
+        AimAndFire, // 멈춰서 한 발 발사
+        DiveDown    // 쭉 직선으로 내려감
     }
 
-    [Header("구간 및 속도 설정")]
-    public float enterSpeed = 3.5f;        // 진입 속도
-    public float stopY = 3.2f;             // 멈춰서 저격할 Y 위치
-    public float aimDelay = 0.5f;          // 멈춘 뒤 쏘기 전 조준 시간(예고)
-    public float postFireDelay = 0.25f;    // 발사 후 돌격 전 잠깐 딜레이
+    [Header("이동 및 발사 설정")]
+    public float enterSpeed = 3.5f;        // 처음 내려오는 속도
+    public float stopY = 3.2f;             // 멈춰서 쏠 Y 위치
+    public float aimDelay = 0.45f;         // 멈춘 뒤 쏘기까지 시간
+    public float postFireDelay = 0.2f;     // 쏜 뒤 직선 돌진 시작까지 시간
+    public float diveSpeed = 8.5f;         // 쏜 뒤 쭉 내려가는 속도
+    public float destroyY = -6.5f;         // 화면 아래로 벗어나면 삭제
 
-    [Header("돌격 및 복귀 설정")]
-    public float diveSpeed = 8.5f;         // 아래로 돌진 속도
-    public float turnY = -2.2f;            // 유턴할 하단 Y 위치 (너무 낮지 않게 조절)
-    public float retreatSpeed = 7.0f;      // 위로 치고 올라가는 속도
-    public float destroyTopY = 6.5f;       // 화면 위로 완전히 벗어나면 삭제할 Y 위치
-
-    [Header("저격 탄환 설정")]
-    public GameObject bulletPrefab;        // Enemy Bullet 2 프리팹
-    public Transform firePoint;            // 발사 위치
-    public float bulletSpeed = 12f;        // 저격탄 속도
+    [Header("탄환 설정")]
+    public GameObject bulletPrefab;        // EnemyBullet2 프리팹
+    public Transform firePoint;            // 비워둬도 됨
+    public float bulletSpeed = 12f;
 
     [Header("피격 스프라이트 교체")]
     public Sprite hitSprite;
@@ -77,16 +72,7 @@ public class Enemy2 : Enemy
                 break;
 
             case State.DiveDown:
-                if (transform.position.y <= turnY)
-                {
-                    currentState = State.RetreatUp;
-                    // 위로 올라갈 때 기체 스프라이트를 180도 뒤집고 싶다면 아래 주석 해제
-                    // transform.rotation = Quaternion.Euler(0f, 0f, 180f);
-                }
-                break;
-
-            case State.RetreatUp:
-                if (transform.position.y >= destroyTopY)
+                if (transform.position.y <= destroyY)
                 {
                     Destroy(gameObject);
                 }
@@ -115,15 +101,11 @@ public class Enemy2 : Enemy
                 break;
 
             case State.AimAndFire:
-                targetVelocity = Vector2.zero; // 저격 순간 정지
+                targetVelocity = Vector2.zero; // 쏘는 동안 정지
                 break;
 
             case State.DiveDown:
-                targetVelocity = Vector2.down * diveSpeed;
-                break;
-
-            case State.RetreatUp:
-                targetVelocity = Vector2.up * retreatSpeed;
+                targetVelocity = Vector2.down * diveSpeed; // 옆으로 틀지 않고 정직하게 아래로 직진
                 break;
         }
 
