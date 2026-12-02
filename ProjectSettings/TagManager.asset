@@ -5,8 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bullet
-  - Enenmy
   - Enemy
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX

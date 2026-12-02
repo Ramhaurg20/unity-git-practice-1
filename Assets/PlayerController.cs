@@ -62,12 +62,12 @@ using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    public float speed = 10f; //public 외부 공용, private 비공개
+    public float speed = 10f;
     public GameObject BulletPrefab;
     public float BulletSpeed = 100f;
     int[] scores = new int[5];
 
-    // 반동 효과 변수 추가
+    // 반동 효과 변수
     public Transform playerSprite;
     public float recoilAmount = 0.2f;
     public float recoilSpeed = 10f;
@@ -82,18 +82,8 @@ public class PlayerController : MonoBehaviour
         Debug.Log(scores[2]);
         Debug.Log(scores[3]);
         Debug.Log(scores[4]);
-
-        //bool a = true;
-        //bool b = false;
-        //gameObject.SetActive(a || b);
-        //Vector2 newPos = transform.position;
-        //newPos.x = newPos.x + 5;
-        //transform.position = newPos;
-
-        //transform.position = Vector3.one; //(1, 1, 1)
     }
 
-    // Update is called once per frame
     void Update()
     {
         float x = Input.GetAxisRaw("Horizontal");
@@ -102,7 +92,7 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = new Vector3(x, y, 0);
         transform.position += direction.normalized * speed * Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.Space)) //y축 수정해서 3발
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             StartCoroutine(ShootEffect());
             StartCoroutine(RecoilEffect());
@@ -114,8 +104,7 @@ public class PlayerController : MonoBehaviour
 
                 bulletPos.y += 0.3f * i;
                 Bullet.transform.position = bulletPos;
-                Bullet.GetComponent<Rigidbody2D>().
-                                     AddForce(Vector2.up * BulletSpeed);
+                Bullet.GetComponent<Rigidbody2D>().AddForce(Vector2.up * BulletSpeed);
             }
         }
     }
@@ -140,6 +129,9 @@ public class PlayerController : MonoBehaviour
     // 위치 반동 효과
     IEnumerator RecoilEffect()
     {
+        if (playerSprite == null)
+            yield break;
+
         Vector3 originalPosition = playerSprite.localPosition;
 
         // 살짝 위로 밀림
@@ -162,3 +154,4 @@ public class PlayerController : MonoBehaviour
         playerSprite.localPosition = originalPosition;
     }
 }
+
