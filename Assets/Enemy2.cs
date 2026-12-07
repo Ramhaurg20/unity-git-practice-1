@@ -125,7 +125,7 @@ public class Enemy2 : Enemy
 
         Vector3 spawnPos = firePoint != null
             ? firePoint.position
-            : transform.position + Vector3.down * 0.4f;
+            : transform.position + Vector3.down * 0.7f;
 
         GameObject bulletObj = Instantiate(bulletPrefab, spawnPos, Quaternion.identity);
         EnemyBullet2 bulletScript = bulletObj.GetComponent<EnemyBullet2>();
