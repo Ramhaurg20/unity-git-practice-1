@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 320254534}
   - component: {fileID: 320254538}
   - component: {fileID: 320254539}
+  - component: {fileID: 320254541}
   m_Layer: 13
   m_Name: player
   m_TagString: Player
@@ -152,9 +153,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3a52a6654c924947abba762519914be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 10
+  speed: 7
+  power: 3
   BulletPrefab: {fileID: 8985906818514745294, guid: c70aa1dcbcc105c4ba7ad994ecb79bfe, type: 3}
   BulletSpeed: 100
+  twinBulletOffsetX: 0.25
+  UltimateBulletPrefab: {fileID: 4026442389204168289, guid: 2f8978e646011a546b3dbc804e07396a, type: 3}
+  UltimateBulletSpeed: 140
   playerSprite: {fileID: 0}
   recoilAmount: 0.2
   recoilSpeed: 10
@@ -309,6 +314,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &320254541
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320254533}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6c17fcceaba921345b864c2a3b27ff77, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &328690326
 GameObject:
   m_ObjectHideFlags: 0
