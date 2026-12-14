@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 202465125926706656}
   - component: {fileID: 5088912902310714133}
   - component: {fileID: 8354606531797069539}
+  - component: {fileID: -2922404365332538454}
   m_Layer: 12
   m_Name: Enemy3
   m_TagString: Enemy
@@ -120,7 +121,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &8354606531797069539
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -167,3 +168,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.3400935, y: 1.125}
   m_EdgeRadius: 0
+--- !u!114 &-2922404365332538454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9182805722565402114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5128504e0e2edf044aaf78e5f931c0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy3
+  health: 100
+  hitSprite: {fileID: 3714015224569861163, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  flashDuration: 0.08
+  downSpeed: 0.8
+  waveAmplitude: 1.8
+  waveFrequency: 2.5
+  minX: 0
+  maxX: 0
+  destroyY: -6
