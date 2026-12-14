@@ -70,6 +70,7 @@ public class PlayerController : MonoBehaviour
     public GameObject BulletPrefab;
     public float BulletSpeed = 100f;
     public float twinBulletOffsetX = 0.25f; // 파워 2일 때 좌우 간격
+    public float bulletSpawnOffsetY = 0.5f; // 플레이어와 겹치지 않게 앞에서 생성
 
     [Header("궁극기 총알 설정")]
     public GameObject UltimateBulletPrefab;
@@ -83,9 +84,13 @@ public class PlayerController : MonoBehaviour
     public float recoilSpeed = 10f;
 
     private Animator anim;
+    private Vector3 defaultScale;
+    private bool isShooting = false;
 
     void Awake()
     {
+        defaultScale = transform.localScale;
+
         anim = GetComponent<Animator>();
         if (anim == null && playerSprite != null)
         {
@@ -121,7 +126,10 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            StartCoroutine(ShootEffect());
+            if (!isShooting)
+            {
+                StartCoroutine(ShootEffect());
+            }
             StartCoroutine(RecoilEffect());
             FireByPower();
         }
@@ -129,15 +137,17 @@ public class PlayerController : MonoBehaviour
 
     private void FireByPower()
     {
+        Vector3 basePos = transform.position + Vector3.up * bulletSpawnOffsetY;
+
         switch (power)
         {
             case 1:
-                SpawnBullet(BulletPrefab, transform.position, BulletSpeed);
+                SpawnBullet(BulletPrefab, basePos, BulletSpeed);
                 break;
 
             case 2:
-                Vector3 leftPos = transform.position + Vector3.left * twinBulletOffsetX;
-                Vector3 rightPos = transform.position + Vector3.right * twinBulletOffsetX;
+                Vector3 leftPos = basePos + Vector3.left * twinBulletOffsetX;
+                Vector3 rightPos = basePos + Vector3.right * twinBulletOffsetX;
                 SpawnBullet(BulletPrefab, leftPos, BulletSpeed);
                 SpawnBullet(BulletPrefab, rightPos, BulletSpeed);
                 break;
@@ -147,7 +157,7 @@ public class PlayerController : MonoBehaviour
                 {
                     GameObject prefabToUse = UltimateBulletPrefab != null ? UltimateBulletPrefab : BulletPrefab;
                     float spd = UltimateBulletPrefab != null ? UltimateBulletSpeed : BulletSpeed;
-                    SpawnBullet(prefabToUse, transform.position, spd);
+                    SpawnBullet(prefabToUse, basePos, spd);
                 }
                 break;
         }
@@ -184,17 +194,18 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator ShootEffect()
     {
-        Vector3 originalScale = transform.localScale;
+        isShooting = true;
 
         transform.localScale = new Vector3(
-            originalScale.x * 0.9f,
-            originalScale.y * 1.2f,
-            originalScale.z
+            defaultScale.x * 0.9f,
+            defaultScale.y * 1.2f,
+            defaultScale.z
         );
 
         yield return new WaitForSeconds(0.1f);
 
-        transform.localScale = originalScale;
+        transform.localScale = defaultScale;
+        isShooting = false;
     }
 
     IEnumerator RecoilEffect()
