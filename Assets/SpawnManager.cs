@@ -29,6 +29,7 @@ public class SpawnManager : MonoBehaviour
         curSpawnDelay += Time.deltaTime;
         if (curSpawnDelay >= maxSpawnDelay)
         {
+            Debug.Log($"[SpawnManager] 스폰 호출 (시각: {Time.time:F2})");
             SpawnEnemyWave();
             curSpawnDelay = 0f;
             maxSpawnDelay = Random.Range(minSpawnDelay, maxSpawnDelayRange);
@@ -61,10 +62,20 @@ public class SpawnManager : MonoBehaviour
             GameObject prefab = enemyObjects[Random.Range(0, enemyObjects.Length)];
             Transform targetPoint = spawnPoints[pointIndices[i]];
 
-            if (prefab != null && targetPoint != null)
+            if (prefab == null)
             {
-                Instantiate(prefab, targetPoint.position, targetPoint.rotation);
+                Debug.LogWarning("[SpawnManager] prefab이 null입니다!");
+                continue;
             }
+
+            if (targetPoint == null)
+            {
+                Debug.LogWarning("[SpawnManager] targetPoint가 null입니다!");
+                continue;
+            }
+
+            GameObject spawned = Instantiate(prefab, targetPoint.position, targetPoint.rotation);
+            Debug.Log($"[SpawnManager] 생성 완료: {spawned.name} / 위치: {targetPoint.position}");
         }
     }
 }
