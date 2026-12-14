@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7748915926324772346}
   - component: {fileID: 7239435400008375928}
   - component: {fileID: 8765023037203752800}
+  - component: {fileID: -6568476699684641553}
   m_Layer: 12
   m_Name: Enemy1
   m_TagString: Enemy
@@ -174,8 +175,38 @@ MonoBehaviour:
   hitSprite: {fileID: 4326287474489854147, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
   flashDuration: 0.08
   downSpeed: 2.5
-  horizontalSpeed: 2
-  turnInterval: 0.2
+  swayAmplitude: 1.5
+  swayFrequency: 2
+  randomizeStartSide: 1
   minX: -1.73
   maxX: 1.73
+  sideMoveSpeed: 3
+  minSideSpeed: 0.5
+  sideHorizontalSpeed: 1.6
+  sideVerticalSpeed: 1.8
+  rotateOnSideSpawn: 0
+  rightAngleZ: 90
+  leftAngleZ: -90
+  destroyX: 6
   destroyY: -6
+--- !u!114 &-6568476699684641553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414931675964909078}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b21b055dc708dc488504ffd622f28a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySideMover
+  health: 30
+  hitSprite: {fileID: 4326287474489854147, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  flashDuration: 0.08
+  moveSpeed: 3
+  minSpeed: 0.5
+  destroyX: 6
+  destroyY: -6
+  rightAngleZ: 90
+  leftAngleZ: -90

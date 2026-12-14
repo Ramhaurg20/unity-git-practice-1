@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6052914427089256366}
   - component: {fileID: 7597146149128068361}
   - component: {fileID: 251074265747485176}
+  - component: {fileID: 6897868321407237879}
   m_Layer: 12
   m_Name: Enemy2
   m_TagString: Enemy
@@ -193,14 +194,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccfca64c1c832364da504ae5936165f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy2
-  enterSpeed: 3.5
-  stopY: 4.3
-  aimDelay: 0.5
-  postFireDelay: 0.25
-  diveSpeed: 8.5
-  destroyY: -6.5
-  bulletPrefab: {fileID: 5992233133349080012, guid: 2516c95614f89de40aa63ff374e81bb1, type: 3}
-  firePoint: {fileID: 0}
-  bulletSpeed: 12
+  health: 50
   hitSprite: {fileID: -7844560889915226194, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
   flashDuration: 0.08
+  downSpeed: 8
+  destroyY: -6.5
+--- !u!114 &6897868321407237879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2291138906585331724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b21b055dc708dc488504ffd622f28a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySideMover
+  health: 49.8
+  hitSprite: {fileID: -7844560889915226194, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  flashDuration: 0.08
+  moveSpeed: 8
+  minSpeed: 0.5
+  destroyX: 6
+  destroyY: -6
+  rightAngleZ: 90
+  leftAngleZ: -90

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5088912902310714133}
   - component: {fileID: 8354606531797069539}
   - component: {fileID: -2922404365332538454}
+  - component: {fileID: 4872710520900099356}
   m_Layer: 12
   m_Name: Enemy3
   m_TagString: Enemy
@@ -189,3 +190,24 @@ MonoBehaviour:
   minX: 0
   maxX: 0
   destroyY: -6
+--- !u!114 &4872710520900099356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9182805722565402114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b21b055dc708dc488504ffd622f28a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySideMover
+  health: 100
+  hitSprite: {fileID: 3714015224569861163, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  flashDuration: 0.08
+  moveSpeed: 1
+  minSpeed: 0.5
+  destroyX: 6
+  destroyY: -6
+  rightAngleZ: 90
+  leftAngleZ: -90

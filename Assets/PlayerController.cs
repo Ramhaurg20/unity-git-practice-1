@@ -66,6 +66,12 @@ public class PlayerController : MonoBehaviour
     public float speed = 6f;
     public int power = 1; // 1: 한 발, 2: 두 발, 3 이상: 궁극기
 
+    [Header("이동 범위 제한")]
+    public float minX = -2.2f;
+    public float maxX = 2.2f;
+    public float minY = -4.2f;
+    public float maxY = 4.2f;
+
     [Header("일반 총알 설정")]
     public GameObject BulletPrefab;
     public float BulletSpeed = 100f;
@@ -122,7 +128,10 @@ public class PlayerController : MonoBehaviour
         UpdateAnimationInput(x);
 
         Vector3 direction = new Vector3(x, y, 0);
-        transform.position += direction.normalized * speed * Time.deltaTime;
+        Vector3 nextPos = transform.position + direction.normalized * speed * Time.deltaTime;
+        nextPos.x = Mathf.Clamp(nextPos.x, minX, maxX);
+        nextPos.y = Mathf.Clamp(nextPos.y, minY, maxY);
+        transform.position = nextPos;
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
