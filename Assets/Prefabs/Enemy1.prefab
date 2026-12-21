@@ -174,6 +174,12 @@ MonoBehaviour:
   health: 30
   hitSprite: {fileID: 4326287474489854147, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
   flashDuration: 0.08
+  itemCoin: {fileID: 0}
+  itemPower: {fileID: 0}
+  itemBoom: {fileID: 0}
+  dropChance: 0.5
+  coinWeight: 0.6
+  powerWeight: 0.25
   downSpeed: 2.5
   swayAmplitude: 1.5
   swayFrequency: 2
@@ -204,6 +210,12 @@ MonoBehaviour:
   health: 30
   hitSprite: {fileID: 4326287474489854147, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
   flashDuration: 0.08
+  itemCoin: {fileID: 5461479967778768148, guid: d2b969bd2fe6437418a20118d13742d7, type: 3}
+  itemPower: {fileID: 4606702856191890357, guid: 0bd117a8808d5df48a1e102f84f58787, type: 3}
+  itemBoom: {fileID: 4116287839493591258, guid: e84ea02b7feb32843be9b70d972938d9, type: 3}
+  dropChance: 0.5
+  coinWeight: 0.6
+  powerWeight: 0.25
   moveSpeed: 3
   minSpeed: 0.5
   destroyX: 6
