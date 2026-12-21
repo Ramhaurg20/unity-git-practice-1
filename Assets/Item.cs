@@ -15,4 +15,4 @@ public class Item : MonoBehaviour
         if (rb != null)
             rb.linearVelocity = Vector2.down * moveSpeed;
     }
-}
+} 
